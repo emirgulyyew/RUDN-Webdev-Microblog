@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node --watch --env-file=.env index.ts",
-    "db:reset": "node --env-file=.env -e \"import('pg').then(async({default:pg})=>{const fs=await import('node:fs'),pool=new pg.Pool({connectionString:process.env.DATABASE_URL});await pool.query(fs.readFileSync('db/schema.sql','utf8'));await pool.query(fs.readFileSync('db/seed.sql','utf8'));await pool.end();console.log('DB reset done')})\""
+    "dev": "node --env-file=.env --watch index.ts",
+    "db:reset": "node --env-file=.env db/reset.ts"
   },
   "dependencies": {
     "express": "^5.1.0",
