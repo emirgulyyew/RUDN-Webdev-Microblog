@@ -1,0 +1,19 @@
+{
+  "name": "rudn-webdev-microblog",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file=.env index.ts",
+    "db:reset": "node --env-file=.env -e \"import('pg').then(async({default:pg})=>{const fs=await import('node:fs'),pool=new pg.Pool({connectionString:process.env.DATABASE_URL});await pool.query(fs.readFileSync('db/schema.sql','utf8'));await pool.query(fs.readFileSync('db/seed.sql','utf8'));await pool.end();console.log('DB reset done')})\""
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "typescript": "^5.7.2"
+  }
+}
